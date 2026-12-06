@@ -22,8 +22,8 @@ object ProjectInfo {
     final val GitHubUsername = "Kevin-Lee"
     final val RepoName       = "logger-f"
 
-    val Scala3Versions = List("3.3.5")
-    val Scala2Versions = List("2.13.18", "2.12.18")
+    val Scala3Versions = List("3.3.6")
+    val Scala2Versions = List("2.13.18", "2.12.20")
 
     //    final val ProjectScalaVersion = Scala3Versions.head
     final val ProjectScalaVersion = Scala2Versions.head
