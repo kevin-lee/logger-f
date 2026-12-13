@@ -7,5 +7,7 @@ publish-docs:
   - head-branch: [ '^docs/' ]
 pr:
   - head-branch: [ '.*' ]
+v2:
+  - head-branch: [ '.*' ]
 release:
   - head-branch: [ '^prepare-to-release$' ]
