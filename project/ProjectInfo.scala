@@ -72,6 +72,12 @@ object ProjectInfo {
 
     final val Log4JVersion = "2.19.0"
 
+    /* scribe 3.18.0 and later need Scala 3.3.7, Scala.js 1.20.2 and Scala Native 0.5.10. */
+    final val ScribeVersion = "3.17.0"
+
+    /* scribe 3.15.2 is the last scribe release for Scala 2.12. */
+    final val ScribeForScala212Version = "3.15.2"
+
     val LogbackScalaInteropVersion       = "1.0.0"
     val LogbackScalaInteropLatestVersion = "1.17.0"
 
@@ -99,6 +105,12 @@ object ProjectInfo {
 
     lazy val log4jApi  = "org.apache.logging.log4j" % "log4j-api"  % props.Log4JVersion
     lazy val log4jCore = "org.apache.logging.log4j" % "log4j-core" % props.Log4JVersion
+
+    lazy val scribe = Def.setting {
+      val scribeVersion =
+        if (Keys.scalaVersion.value.startsWith("2.12")) props.ScribeForScala212Version else props.ScribeVersion
+      "com.outr" %%% "scribe" % scribeVersion
+    }
 
     def sbtLoggingLib(sbtLoggingVersion: String) = "org.scala-sbt" %% "util-logging" % sbtLoggingVersion
 
