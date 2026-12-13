@@ -8,9 +8,9 @@ import scribe.{Level => ScribeLevel, LogRecord}
 
 import scala.reflect.ClassTag
 
-/** A [[CanLog]] which logs with a scribe `Logger`. It works on the JVM, Scala.js and Scala Native.
+/** A `CanLog` which logs with a scribe `Logger`. It works on the JVM, Scala.js and Scala Native.
   *
-  * The location-aware methods put the [[loggerf.SourceLocation]] into the scribe `LogRecord`
+  * The location-aware methods put the `loggerf.SourceLocation` into the scribe `LogRecord`
   * (`className`, `methodName`, `fileName` and `line`) and do not change the message. scribe's formatter then shows the
   * location of the log call. So `sourceLocationFormat` has no effect on this logger.
   *
