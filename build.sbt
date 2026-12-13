@@ -91,6 +91,9 @@ lazy val loggerF = (project in file("."))
     log4sLoggerJs,
     log4jLoggerJvm,
     log4jLoggerNative,
+    scribeLoggerJvm,
+    scribeLoggerJs,
+    scribeLoggerNative,
     catsJvm,
     catsJs,
     catsNative,
@@ -253,6 +256,23 @@ lazy val log4jLogger       =
     .dependsOn(core % props.IncludeTest)
 lazy val log4jLoggerJvm    = log4jLogger.jvm
 lazy val log4jLoggerNative = log4jLogger.native.settings(nativeSettings)
+
+lazy val scribeLogger       =
+  module(ProjectName("scribe"), crossProject(JVMPlatform, JSPlatform, NativePlatform))
+    .settings(
+      description := "Logger for F[_] - Logger with scribe",
+      libraryDependencies ++= List(
+        libs.scribe.value
+      ) ++ libs.tests.hedgehogLibs.value,
+      libraryDependencies := libraryDependenciesRemoveScala3Incompatible(
+        scalaVersion.value,
+        libraryDependencies.value,
+      ),
+    )
+    .dependsOn(core % props.IncludeTest)
+lazy val scribeLoggerJvm    = scribeLogger.jvm
+lazy val scribeLoggerJs     = scribeLogger.js.settings(jsSettings)
+lazy val scribeLoggerNative = scribeLogger.native.settings(nativeSettings)
 
 lazy val cats       =
   module(ProjectName("cats"), crossProject(JVMPlatform, JSPlatform, NativePlatform))
